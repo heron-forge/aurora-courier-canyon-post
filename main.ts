@@ -1,6 +1,6 @@
-// Aurora Courier: Canyon Post — hand-in program (Node 22, standard library only).
-// The game is the static site under game/ (one self-contained index.html, raw WebGL,
-// no network, no build step). This program copies game/ and screenshots/ beside it
+// CANYON POST — Vermilion Gorge: hand-in program (Node 22, standard library only).
+// The game is the static site under game/ (index.html shell + js/ modules by
+// responsibility, raw WebGL, no network, no build step, opens from file://). This program copies game/ and screenshots/ beside it
 // to /output (MAKEFUN_OUTPUT_DIR stands in outside the grader) and writes
 // /output/dossier.json with the vendored make.fun library, so the judge reads
 // exactly the sources and screenshots that were entered.
@@ -32,7 +32,7 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('Aurora Courier: dossier written to', join(out, 'dossier.json'));
+  console.log('CANYON POST: dossier written to', join(out, 'dossier.json'));
 } catch (err) {
   if (err instanceof DossierError) {
     console.error('main.ts: no dossier.json written:', err.message);
