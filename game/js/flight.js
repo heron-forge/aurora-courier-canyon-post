@@ -42,7 +42,7 @@ function update(dt){G.time+=dt;
  G.roll=lerp(G.roll,targetRoll,dt*5.5);
  if(G.rollAnim>0)G.rollAnim-=dt*1.15;
  /* --- energy: dive to speed, climb to slow, engine + boost --- */
- let maxV=(46+SAVE.up.engine*4)*(.55+.5*G.throttle)*(0.62+G.dmg.engine/100*.38)
+ let maxV=(46+SAVE.up.engine*4+SAVE.up.prop*3)*(.55+.5*G.throttle)*(0.62+G.dmg.engine/100*.38)
   *(G.itemFx.tailwind>0?1.75:1)-(G.gear?4:0)-G.flap*3;
  if(G.fuel<=0)maxV=Math.min(maxV,26); /* dead engine: glide home on the wind */
  let accel=(maxV-G.vel)*.32-Math.sin(G.pitch)*26;
@@ -50,10 +50,10 @@ function update(dt){G.time+=dt;
  if(canBoost){accel+=30;G.boost=Math.max(0,G.boost-dt*.34)}
  else G.boost=Math.min(1,G.boost+dt*(G.thermalIn?.3:.11));
  G.vel=clamp(G.vel+accel*dt,13,96);
- const stallV=21-G.flap*(2.4+SAVE.up.flaps*.8);
+ const stallV=21-G.flap*(2.4+SAVE.up.flaps*.8)-SAVE.up.keel*1.1;
  G.stall=G.vel<stallV?1:0;if(G.stall)G.pitch=lerp(G.pitch,-.3,dt*2);
  /* --- wind: canyon ribbons, gusts, thermals --- */
- const gust=(Math.sin(G.time*.6+G.pos[2]*.004)*L.wind+Math.sin(G.time*1.7)*L.wind*.4)*(1-SAVE.up.vanes*.14);
+ const gust=(Math.sin(G.time*.6+G.pos[2]*.004)*L.wind+Math.sin(G.time*1.7)*L.wind*.4)*(1-SAVE.up.vanes*.14)*(1-SAVE.up.trim*.1);
  G.windPush=gust;
  let lift=0;G.thermalIn=0;
  for(const th of W.thermals){const d=Math.hypot(G.pos[0]-th.x,G.pos[2]-th.z);
@@ -78,7 +78,7 @@ function update(dt){G.time+=dt;
  if(frontCore){G.shake=Math.max(G.shake,.55*vane);
   G.pos[0]+=Math.sin(G.time*7.3)*22*vane*dt;G.vel=Math.max(17,G.vel-7*vane*dt);
   G.dmg.wing=Math.max(18,G.dmg.wing-dt*1.1*vane)}
- const baseBurn=.30*(.55+G.throttle)*(canBoost?2.0:1)*(1-SAVE.up.carb*.12);
+ const baseBurn=.30*(.55+G.throttle)*(canBoost?2.0:1)*(1-SAVE.up.carb*.12)*(1+(100-G.dmg.engine)*.004);
  let burn=baseBurn*(G.thermalIn?0:G.windRoad?0.32:1)*(frontCore?1.9:1);
  G.fuelSaved+=Math.max(0,baseBurn-burn)*dt;
  if(G.thermalIn&&G.fuel<fuelCap()){const gain=Math.min(fuelCap()-G.fuel,.85*dt);
@@ -168,7 +168,7 @@ function update(dt){G.time+=dt;
    if((!G.parcel||needFuel||needPatch)&&G.time-(d.servicedAt||-99)>6){
     d.servicedAt=G.time;const loaded=!G.parcel;G.parcel=true;
     const got=Math.min(fuelCap()-G.fuel,70);G.fuel+=got;G.lowFuelWarned=G.fuel<25;G.emptyWarned=false;
-    ['wing','engine','tail'].forEach(k=>G.dmg[k]=Math.min(100,G.dmg[k]+20));
+    ['wing','engine','tail'].forEach(k=>G.dmg[k]=Math.min(100,G.dmg[k]+20+SAVE.up.patch*14));
     AU.pickup();burst(p,'#ffb35c',34,13,.9,.55,0);
     toast('⛽ Depot stop','+'+Math.round(got)+' fuel · patched W/E/T'+(loaded?' · parcel loaded — X / DROP':''),3000);
     const o=objective();if(o&&o.type==='depot'&&W.depots[o.idx]===d)advanceObjective()}}}

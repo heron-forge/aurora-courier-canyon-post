@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/heron-forge/aurora-courier-canyon-post/rank.svg)](https://make.fun/c/best-flight-game-20261220-1200)
 [![reward](https://make.fun/badge/best-flight-game-20261220-1200/heron-forge/aurora-courier-canyon-post/reward.svg)](https://make.fun/c/best-flight-game-20261220-1200)
 
-**12 contracts · 3 storm fronts · 12 refits · 20 feats · 7 instruments · 5 routes · 8 blessings**
+**18 contracts · 3 storm fronts · 18 refits · 28 feats · 9 instruments · 5 routes · 8 blessings**
 
 Fly the last mail before the monsoon seals Vermilion Gorge. You are the gorge's
 postal courier in a little hand-painted plane: sign a contract at the post
@@ -30,28 +30,31 @@ route choice is always a decision: detour to the depot, or trust the wind?
 
 ## The job
 
-- **12 contracts** on the board — deliveries, ring runs, bullseyes, clean
-  wings, front-threading, an S-grade storm landing — each pays stamps when its
+- **18 contracts** on the board — deliveries, ring runs, bullseyes, clean
+  wings, front-threading, crosswind landings, bingo-fuel discipline, an S-grade storm landing — each pays stamps when its
   condition is met on landing. Signed and completed contracts are recorded.
 - **3 storm fronts** bar every route: dark gouache cloud walls with rain teeth
   and one calm, lit gap. The route chart shows each front and its gap. Detour
   through the gap, or punch the core and pay in fuel, shake and wing damage.
-- **12 refits** in the hangar, all real: engine, hull, feather wings,
+- **18 refits** in the hangar, all real: engine, hull, feather wings,
   long-range tank, lean carburettor, barn-door flaps, sprung gear legs, gorge
-  radio, cargo net, ink pump, thermal sailcloth, storm vanes — plus 6 paints.
-- **20 feats** and a **career log** persist in `localStorage`, alongside best
+  radio, cargo net, ink pump, thermal sailcloth, storm vanes, carved propeller,
+  trim tabs, depot beacon, patch kit, brass compass, ballast keel — plus 6 paints.
+- **28 feats** and a **career log** persist in `localStorage`, alongside best
   grades, contracts and refits.
 - **Flight recorder** debrief after every route: route trace with front lines,
   fuel curve, max altitude/speed, landing grade and touchdown numbers.
 
-## Seven instruments, two views
+## Nine instruments, two views
 
 Attitude indicator, compass tape, radio altimeter, fuel gauge, throttle bar,
-flap indicator and gear lamp — plus a live route chart (fronts, depots,
+flap indicator, gear lamp, crosswind readout and a live bingo-fuel computer
+(fuel needed to reach the strip vs fuel aboard — divert or trust the wind?) — plus a live route chart (fronts, depots,
 targets, rival), airspeed/altitude/heading readouts, and wing/engine/tail
 damage numbers. Press **V** for the lit cockpit: four glowing dials over the
-painted nose. Damage is per-part and bends the handling differently: a bent
-wing pulls, a hurt engine loses cruise power, a damaged tail makes pitch vague.
+painted nose. Damage is per-part and cascades: a bent wing pulls, a hurt engine loses cruise
+power AND burns up to 40% more fuel, a damaged tail makes pitch vague.
+Crosswind on final approach is graded too — crab in or pay for it.
 
 **Landing is graded S/A/B/C** on centreline, sink rate, speed, bank and
 configuration: gear down (**G**), flaps (**F**), throttle eased (**− / =**),
@@ -99,10 +102,10 @@ engine, wind, wind-chime blessings and a postal waltz.
 ## Source layout
 
 `game/index.html` is the shell (HUD, cockpit dials, menus); the game lives in
-`game/js/` by responsibility — `data` (routes, 12 contracts, 12 refits, 20
+`game/js/` by responsibility — `data` (routes, 18 contracts, 18 refits, 28
 feats), `audio`, `render` (WebGL + mesh builder), `world` (gorge, fronts,
 depots), `aircraft`, `missions`, `systems` (wind-road fuel economy, damage,
-landing grades, recorder), `flight`, `scene`, `hud` (7 instruments + chart),
+landing grades, recorder), `flight`, `scene`, `hud` (9 instruments + chart),
 `menus`, `input`, `main` (shot staging, self-test, loop).
 
 ## Run it

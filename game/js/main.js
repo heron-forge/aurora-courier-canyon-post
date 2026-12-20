@@ -84,7 +84,7 @@ function runSelfTest(){const out={items:[],errors:[]};
   const w0=G.dmg.wing;damagePart('canyon wall',40);out.wingDamage=Math.round(w0-G.dmg.wing);
   out.contractCheck=contractMet(CONTRACTS[2],false,{grade:'A'});
   out.ok=out.items.every(s=>s.endsWith(':true'))&&out.collision.count>0&&
-   out.contracts===12&&out.refits===12&&out.feats===20&&out.fronts===3&&
+   out.contracts===18&&out.refits===18&&out.feats===28&&out.fronts===3&&
    out.thermalFuel>0&&out.view==='cockpit'&&out.landingNoGear==='C'&&out.wingDamage>0;
  }catch(e){out.errors.push(String(e&&e.stack||e));out.ok=false}
  const el=document.createElement('div');el.id='testout';el.textContent=JSON.stringify(out,null,1);

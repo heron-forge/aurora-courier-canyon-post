@@ -20,7 +20,7 @@ function partEffect(part){return part==='wing'?'she pulls to one side now':part=
 /* touchdown judged on centreline, sink, speed and configuration */
 function gradeLanding(){const stripZ=-W.L.len+80,cx=centerX(stripZ);
  const off=Math.abs(G.pos[0]-cx),sink=Math.max(0,-G.vy),kmh=Math.round(G.vel*3.6);
- let pts=100-off*1.1-Math.max(0,sink-3)*7-Math.max(0,G.vel-34)*1.5-Math.abs(G.roll)*26;
+ let pts=100-off*(1.1-SAVE.up.trim*.12)-Math.max(0,Math.abs(G.windPush||0)-4)*1.6-Math.max(0,sink-3)*7-Math.max(0,G.vel-34)*1.5-Math.abs(G.roll)*26;
  pts+=SAVE.up.gear*4+(G.flap===2?6:G.flap===1?3:-6);
  if(!G.gear)pts=Math.min(pts,34);
  const grade=pts>=82?'S':pts>=64?'A':pts>=44?'B':'C';
@@ -36,7 +36,12 @@ function contractMet(c,rivalBeat,land){switch(c.check){
  case 'clean':return G.collisions===0;case 'bullseye':return G.bullseyes>=1;
  case 'rival':return rivalBeat;case 'boss':return !!(G.boss&&!G.boss.alive);
  case 'gaps':return G.gaps>=3;case 'fast':return G.playT<140;
- case 'landingS':return land.grade==='S';default:return false}}
+ case 'landingS':return land.grade==='S';
+ case 'saved60':return G.fuelSaved>=60;case 'landingA':return land.grade==='S'||land.grade==='A';
+ case 'deliverClean':return G.delivered>=3&&G.collisions===0;case 'rings6':return G.ringsHit>=6;
+ case 'bingo':return G.fuel>=8&&G.fuel<=25;
+ case 'parts70':return G.dmg.wing>70&&G.dmg.engine>70&&G.dmg.tail>70;
+ default:return false}}
 function contractProgress(){if(G.contract<0)return'';
  const c=CONTRACTS[G.contract];
  return '✉ '+c.name+' — '+c.goal+' (✦'+c.pay+')'}
@@ -58,9 +63,15 @@ function checkFeats(rivalBeat,land){const st=SAVE.stats;
   if(land.grade==='S')unlockFeat('landingS');
   if(land.grade==='S'||land.grade==='A')unlockFeat('landingA')}
  const done=Object.keys(SAVE.contracts).length;
- if(done>=4)unlockFeat('contracts4');if(done>=12)unlockFeat('contracts12');
+ if(done>=4)unlockFeat('contracts4');if(done>=12)unlockFeat('contracts12');if(done>=18)unlockFeat('contracts18');
  if(Object.keys(st.blessings).length>=8)unlockFeat('blessings8');
- if(G.lvl===4&&G.mode==='results')unlockFeat('monsoon')}
+ if(G.lvl===4&&G.mode==='results')unlockFeat('monsoon');
+ if(G.fuelSaved>=80)unlockFeat('saved80');
+ if(land&&(land.grade==='S'||land.grade==='A')&&Math.abs(G.windPush||0)>6)unlockFeat('crosswind');
+ if(land&&G.fuel>=8&&G.fuel<=25)unlockFeat('bingo');
+ if(G.mode==='results'&&G.dmg.wing>70&&G.dmg.engine>70&&G.dmg.tail>70)unlockFeat('parts');
+ if(st.rings>=50)unlockFeat('rings50');if(st.deliveries>=60)unlockFeat('deliver60');
+ if(REFITS.every(r=>SAVE.up[r[0]]>0))unlockFeat('refits18')}
 /* flight recorder: route trace + altitude ribbon + fuel line */
 function drawRecorder(){const cv=$('recorder');if(!cv||!G.trace.length)return;
  const c=cv.getContext('2d'),Wpx=cv.width,Hpx=cv.height;c.clearRect(0,0,Wpx,Hpx);

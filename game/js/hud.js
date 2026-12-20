@@ -56,6 +56,9 @@ function updateInstruments(){const agl=Math.max(0,G.pos[1]-groundH(G.pos[0],G.po
   G.windRoad?'≋ WIND ROAD — burn ÷3 · saved '+Math.round(G.fuelSaved):
   '≋ off the wind road — full burn · saved '+Math.round(G.fuelSaved);
  $('windRoad').style.color=G.windRoad?'#7ee0d2':'#ffb35c';
+ const remain=Math.max(0,(W.L.len+G.pos[2])/Math.max(20,G.vel));
+ const bingo=Math.round(remain*.30*(.55+G.throttle)*60*.32);
+ $('windRoad').textContent+=' · XWIND '+(G.windPush>=0?'→':'←')+Math.abs(Math.round(G.windPush||0))+' · BINGO '+bingo+(G.fuel<bingo?' ⚠ DIVERT':'');
  /* cockpit dials */
  needle('ckSpdN',G.vel/90);needle('ckAltN',agl/220);needle('ckFuelN',fuelFrac);
  $('ckSpd').textContent=Math.round(G.vel*3.6);$('ckAlt').textContent=Math.round(agl);
@@ -63,6 +66,11 @@ function updateInstruments(){const agl=Math.max(0,G.pos[1]-groundH(G.pos[0],G.po
  let hdg=Math.round(((G.yaw/D2R)%360+360)%360);
  $('ckHdg').textContent=String(hdg).padStart(3,'0')+'°';
  $('ckAttIn').style.transform='translateY('+(-50+G.pitch*46)+'%) rotate('+(-G.roll/D2R)+'deg)';
+ const wm=(id,on,warn)=>{const e=$(id);if(e)e.className='lamp'+(warn?' warn':on?' on':'')};
+ wm('wFuel',G.fuel>=25,G.fuel<25);wm('wGear',G.gear,false);wm('wFlap',G.flap>0,false);
+ wm('wXwind',Math.abs(G.windPush||0)<=6,Math.abs(G.windPush||0)>6);
+ wm('wDmg',G.dmg.wing>70&&G.dmg.engine>70&&G.dmg.tail>70,!(G.dmg.wing>70&&G.dmg.engine>70&&G.dmg.tail>70));
+ wm('wWind',!!G.windRoad,false);
  drawCompass(hdg);drawChart()}
 function drawCompass(hdg){const cv=$('compassCv');if(!cv)return;const c=cv.getContext('2d');
  c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#ffe9b8';c.font='bold 30px Courier New';c.textAlign='center';

@@ -1,5 +1,5 @@
 'use strict';
-/* CANYON POST — Vermilion Gorge. data.js: routes, blessings, 12 contracts, 12 refits, 20 feats, save. */
+/* CANYON POST — Vermilion Gorge. data.js: routes, blessings, 18 contracts, 18 refits, 28 feats, save. */
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const TAU=Math.PI*2, D2R=Math.PI/180;
 const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
@@ -40,7 +40,7 @@ const ITEMS=[
  {id:'lantern',icon:'🏮',name:'Star Lantern Flare',col:'#ffb35c',desc:'Blinding festival light — rival & Thief dazzled, route lit.',line:'A small sun joins the postal service.'},
  {id:'echo',icon:'🌀',name:'Canyon Echo',col:'#6ee7ff',desc:'Time thickens; the rival crawls while you glide free.',line:'The canyon repeats your name, slowly.'}];
 const PAINTS=[['#e4572e','#ffd166','Ember Post'],['#2e86ab','#f6f7eb','River Post'],['#7b2d8b','#ffb35c','Plum Post'],['#2a9d5c','#fff3b0','Meadow Post'],['#22223b','#e4572e','Midnight Post'],['#f2f2f2','#e4572e','Snow Post']];
-/* 12 refits — every one changes how the little courier actually flies */
+/* 18 refits — every one changes how the little courier actually flies */
 const REFITS=[
  ['engine','Engine','Faster cruise on every throttle setting.','🚀'],
  ['armor','Hull Plating','More hull, softer crashes.','🛡'],
@@ -53,8 +53,14 @@ const REFITS=[
  ['cargo','Cargo Net & Chute','Parcels fall truer; bullseye ring grows.','📦'],
  ['inkpump','Ink Pump','Ink darts cycle faster.','🖋'],
  ['sailcloth','Thermal Sailcloth','Thermals lift 18% stronger per level.','⛵'],
- ['vanes','Storm Vanes','Gusts and front cores shove you less.','🧭']];
-/* 12 contracts across the 5 routes of Vermilion Gorge — pick one on the board;
+ ['vanes','Storm Vanes','Gusts and front cores shove you less.','🧭'],
+ ['prop','Carved Propeller','Bites harder: +3 cruise speed per level.','🌀'],
+ ['trim','Trim Tabs','Crosswind shoves less; landing centreline tolerance up.','🎚'],
+ ['beacon','Depot Beacon','Route chart reach grows; depots call from further.','🔦'],
+ ['patch','Patch Kit','Depot crews patch +14 more per part per level.','🩹'],
+ ['compass','Brass Compass','Ring and target markers read true from further.','🧭'],
+ ['keel','Ballast Keel','Lower stall, gentler sink on final approach.','⚓']];
+/* 18 contracts across the 5 routes of Vermilion Gorge — pick one on the board;
    meet its condition on landing and the post office pays the bonus */
 const CONTRACTS=[
  {name:'First Post of the Evening',route:0,goal:'Deliver 2 parcels',check:'deliver2',pay:40},
@@ -68,8 +74,14 @@ const CONTRACTS=[
  {name:'Thief of Lanterns',route:3,goal:'Drive off the Lantern Thief',check:'boss',pay:120},
  {name:'Thread the Fronts',route:4,goal:'Slip all 3 storm-front gaps',check:'gaps',pay:130},
  {name:'Monsoon Deadline',route:4,goal:'Finish under 2:20',check:'fast',pay:130},
- {name:'The Last Post',route:4,goal:'S-grade landing in the storm',check:'landingS',pay:160}];
-/* 20 feats of the gorge courier — recorded for good */
+ {name:'The Last Post',route:4,goal:'S-grade landing in the storm',check:'landingS',pay:160},
+ {name:'Thermal Accountant',route:0,goal:'Save 60 fuel on the wind road',check:'saved60',pay:85},
+ {name:'Crosswind Apprentice',route:1,goal:'Land A-grade or better in crosswind',check:'landingA',pay:95},
+ {name:'Double Post at the Dunes',route:2,goal:'Deliver 3 parcels, no crashes',check:'deliverClean',pay:110},
+ {name:'Lantern Ledger',route:3,goal:'Thread 6 rings at night',check:'rings6',pay:115},
+ {name:'Bingo Fuel',route:4,goal:'Land with 8-25 fuel (bingo discipline)',check:'bingo',pay:150},
+ {name:'Unbent Wings',route:4,goal:'Finish with all parts above 70',check:'parts70',pay:170}];
+/* 28 feats of the gorge courier — recorded for good */
 const FEATS=[
  ['firstFlight','First Post','Finish any route'],['deliver10','Ten Letters Home','Deliver 10 parcels in your career'],
  ['deliver30','Postmaster of the Gorge','Deliver 30 parcels'],['bullseye','◎ Dead Centre','Score a bullseye drop'],
@@ -80,7 +92,15 @@ const FEATS=[
  ['lowFuel','Running on Fumes','Land with under 12 fuel'],['fullTank','Full and Frugal','Land with 70+ fuel'],
  ['landingS','Greased It','Earn an S-grade landing'],['landingA','Professional','Earn an A-grade landing or better'],
  ['contracts4','Contract Courier','Complete 4 contracts'],['contracts12','All Twelve Signed','Complete all 12 contracts'],
- ['blessings8','Every Blessing','Use all 8 Canyon Blessings'],['monsoon','Before the Monsoon','Finish Storm Aurora']];
+ ['blessings8','Every Blessing','Use all 8 Canyon Blessings'],['monsoon','Before the Monsoon','Finish Storm Aurora'],
+ ['saved80','Wind Baron','Save 80 fuel on the wind road in one flight'],
+ ['contracts18','All Eighteen Signed','Complete all 18 contracts'],
+ ['crosswind','Crabbing In','A-grade landing with crosswind above 6'],
+ ['bingo','Bingo Discipline','Land with 8-25 fuel after a bingo call'],
+ ['parts','Unbent','Finish with wing/engine/tail all above 70'],
+ ['rings50','Fifty Rings','Thread 50 rings in your career'],
+ ['deliver60','Sixty Letters','Deliver 60 parcels'],
+ ['refits18','Fully Refitted','Own every one of the 18 refits']];
 let SAVE={unlocked:1,stamps:60,up:{},paint:0,best:{},seenItem:false,contracts:{},feats:{},log:[],
  stats:{flights:0,deliveries:0,rings:0,bullseyes:0,landingsS:0,bossWins:0,blessings:{}}};
 try{const s=localStorage.getItem('auroraCourierSave');if(s)SAVE=Object.assign(SAVE,JSON.parse(s))}catch(e){}

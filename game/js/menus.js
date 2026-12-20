@@ -16,9 +16,9 @@ function buildLevelCards(){const box=$('levels');box.innerHTML='';
   card.onclick=()=>{if(locked){toast('🔒 Locked route','Finish the previous postal route first',2200);return}
    selLevel=i;selContract=-1;AU.init();AU.tone(740,.18,'triangle',.12);buildLevelCards();buildWorld(i)};
   box.appendChild(card)})}
-const UPS=REFITS; /* 12 refits, defined in data.js */
+const UPS=REFITS; /* 18 refits, defined in data.js */
 function buildHangar(){const box=$('hangarBox');
- box.innerHTML=`<h2>🛠 The Hangar — 12 refits · ✦ ${SAVE.stamps} stamps</h2><div class="upRow">`+
+ box.innerHTML=`<h2>🛠 The Hangar — 18 refits · ✦ ${SAVE.stamps} stamps</h2><div class="upRow">`+
   UPS.map(([k,name,desc,icon])=>{const lv=SAVE.up[k],cost=lv>=3?null:30+lv*35;
    return`<div class="up panel"><b>${icon} ${name}</b><div class="pips">${'●'.repeat(lv)}${'○'.repeat(3-lv)}</div>
    <p>${desc}</p><button class="btn small" data-up="${k}" ${cost===null||SAVE.stamps<cost?'disabled':''}>${cost===null?'MAXED':'Upgrade ✦'+cost}</button></div>`}).join('')+
@@ -45,9 +45,9 @@ function buildContracts(){const box=$('contractBox');
   toast('✉ Signed: '+c.name,c.goal+' — press Take Flight',3200)})}
 function buildLog(){const box=$('logBox');const st=SAVE.stats;
  const got=Object.keys(SAVE.feats).length;
- box.innerHTML='<h2>📖 Career Log — '+got+' / 20 feats</h2>'+
+ box.innerHTML='<h2>📖 Career Log — '+got+' / 28 feats</h2>'+
   '<p style="font-style:italic">'+st.flights+' flights · '+st.deliveries+' parcels delivered · '+st.rings+' rings · '+
-  st.bullseyes+' bullseyes · '+st.landingsS+' S-landings · '+Object.keys(SAVE.contracts).length+'/12 contracts</p>'+
+  st.bullseyes+' bullseyes · '+st.landingsS+' S-landings · '+Object.keys(SAVE.contracts).length+'/18 contracts</p>'+
   '<div id="logList">'+(SAVE.log.length?SAVE.log.map(e=>
    '✉ '+e.when+' · <b>'+e.route+'</b> · grade '+e.grade+' · landing '+e.landing+' · '+e.score+' pts · fuel '+e.fuel+
    ' (wind saved '+e.saved+')'+(e.contract!=='—'?' · '+e.contract:'')).join('<br>')
