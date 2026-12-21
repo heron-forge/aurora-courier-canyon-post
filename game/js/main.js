@@ -10,26 +10,26 @@ function stageShot(name){G.shot=name;
  /* fly the opening seconds so the frame is alive, then pose the hero moment */
  for(let i=0;i<260;i++){G.demo=true;update(1/60)}G.demo=false;
  if(name==='cover'){G.objIdx=0;updateObjectiveHud();
-  G.invuln=0;G.shield=0;const ring=W.rings[0];G.pos=[ring.pos[0]-4,ring.pos[1]-3,ring.pos[2]+150];G.yaw=.04;G.pitch=.03;G.roll=-.34;G.vel=52;
-  G.rivalS=-ring.pos[2]+95;setItem(0,false);G.parcel=true;G.fuel=fuelCap()*.72;G.fuelSaved=23;G.windRoad=1;
-  G.camPos=[G.pos[0]-9,G.pos[1]+7,G.pos[2]+30];
+  G.invuln=0;G.shield=0;const ring=W.rings[0];G.pos=[ring.pos[0]-4,ring.pos[1]-3,ring.pos[2]+118];G.yaw=.04;G.pitch=.03;G.roll=-.34;G.vel=52;
+  G.rivalS=-ring.pos[2]+95;setItem(0,false);G.parcel=true;G.fuel=fuelCap()*.72;G.fuelSaved=23;G.windRoad=1;G.windPush=4;G.throttle=.85;
+  G.camPos=[G.pos[0]-6,G.pos[1]+4.5,G.pos[2]+19];
   burst([G.pos[0],G.pos[1]+3,G.pos[2]-26],'#ffd166',30,13,1.4,.6,-2);
-  toast('≋ On the wind road','Ribbon line + thermal dividend — the wind pays your fuel bill',9000)}
+  toast('≋ On the wind road — burn ÷3','Saved 23 fuel · the wind pays your fuel bill',9000)}
  if(name==='cockpit'){G.view='cockpit';document.body.classList.add('cockpit');
   G.invuln=0;G.shield=0;const ring=W.rings[0];G.objIdx=0;updateObjectiveHud();
   G.pos=[ring.pos[0]-2,ring.pos[1]-2,ring.pos[2]+145];G.yaw=.03;G.pitch=.02;G.roll=-.22;G.vel=49;
-  G.rivalS=-ring.pos[2]+80;setItem(1,false);G.parcel=true;G.fuel=fuelCap()*.64;G.throttle=.9;G.flap=1;
-  toast('🛩 Cockpit — lit dials','Speed · attitude · radio alt · fuel. V switches view',9000)}
+  G.rivalS=-ring.pos[2]+80;setItem(1,false);G.parcel=true;G.fuel=fuelCap()*.64;G.throttle=.9;G.flap=1;G.windRoad=1;G.windPush=8;G.fuelSaved=19;
+  toast('🛩 Cockpit — 9 instruments lit','Dials · warning matrix · XWIND · bingo computer. V switches view',9000)}
  if(name==='front'){G.invuln=0;G.shield=0;const fr=W.fronts[1];G.objIdx=5;updateObjectiveHud();
   G.pos=[centerX(fr.z+210)-26,88,fr.z+215];G.yaw=.06;G.pitch=.02;G.roll=.3;G.vel=51;
-  G.rivalS=fr.s+120;setItem(5,false);G.parcel=true;G.fuel=fuelCap()*.58;G.fuelSaved=31;
-  G.camPos=[G.pos[0]-8,G.pos[1]+8,G.pos[2]+31];
+  G.rivalS=fr.s+120;setItem(5,false);G.parcel=true;G.fuel=fuelCap()*.58;G.fuelSaved=31;G.windPush=-9;G.windRoad=0;
+  G.camPos=[G.pos[0]-7,G.pos[1]+6,G.pos[2]+22];
   banner('⚠ STORM FRONT AHEAD','Calm gap on the '+(fr.gapSide<0?'west':'east')+' wall — detour or pay in fuel',9000)}
  if(name==='landing'){G.invuln=0;G.shield=0;G.objIdx=W.objectives.length-1;updateObjectiveHud();
   const stripZ=-W.L.len+80;G.pos=[centerX(stripZ+230)+7,34,stripZ+235];G.yaw=-.03;G.pitch=-.06;G.roll=.1;G.vel=31;
   G.rivalS=W.L.len-420;setItem(3,false);G.parcel=false;G.gear=true;G.flap=2;G.throttle=.5;
-  G.fuel=fuelCap()*.47;G.fuelSaved=38;G.camPos=[G.pos[0]-7,G.pos[1]+6.5,G.pos[2]+29];
-  toast('🦿 Gear down · flaps 2','Slow, centred, gentle — chasing the S-grade touchdown',9000)}
+  G.fuel=fuelCap()*.47;G.fuelSaved=38;G.windPush=7;G.windRoad=1;G.camPos=[G.pos[0]-6,G.pos[1]+5,G.pos[2]+21];
+  toast('🦿 Gear down · flaps 2 · XWIND →7','Crab in, slow, centred — chasing the S-grade touchdown',9000)}
  if(name==='item'){G.pos=[centerX(-620),72,-620];G.yaw=-.05;G.roll=.3;G.vel=48;G.rivalS=700;
   G.objIdx=1;updateObjectiveHud();setItem(4,false);
   const c=W.caskets.find(c=>!c.taken);if(c)c.pos=[G.pos[0]+16,G.pos[1]+7,G.pos[2]-64];

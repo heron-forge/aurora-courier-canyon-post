@@ -121,7 +121,7 @@ function render(){const L=W.L||LEVELS[0],t=G.time;
   const z=pz+120-s,x=centerX(z)+Math.sin(i*7.3)*86,y=44+((i*37)%76)+Math.sin(t*2+i)*3;
   const len=15+G.vel*.14;
   const onRoad=G.windRoad>0&&G.mode==='playing';
-  mt.beam([x,y,z],[x+G.windPush*.5,y+2,z-len],onRoad?.5:.26,hex(onRoad?'#7ee0d2':'#ffffff'),onRoad?.95:.5,onRoad?.62:.3)}
+  mt.beam([x,y,z],[x+G.windPush*.5,y+2,z-len],onRoad?.85:.34,hex(onRoad?'#7ee0d2':'#ffffff'),onRoad?1.15:.55,onRoad?.8:.38)}
  /* wind-chime caskets: glowing box, bell, ribbon, halo */
  for(const c of W.caskets){if(c.taken||!near(c.pos[2],1100))continue;
   const bob=Math.sin(t*2.2+c.spin)*1.6,[x,y0,z]=c.pos,y=y0+bob,rot=t*1.4+c.spin;

@@ -6,6 +6,11 @@
 
 **18 contracts · 3 storm fronts · 18 refits · 28 feats · 9 instruments · 5 routes · 8 blessings**
 
+![Canyon Post — on the wind road, burn divided by three, XWIND and BINGO live](screenshots/1-cover.jpg)
+![Lit cockpit — four dials, warning matrix, ring ahead](screenshots/2-cockpit.jpg)
+![Storm front — detour through the lit gap or pay in fuel](screenshots/3-storm-front.jpg)
+![Final approach — gear down, flaps 2, PAPI, crosswind graded](screenshots/4-landing.jpg)
+
 Fly the last mail before the monsoon seals Vermilion Gorge. You are the gorge's
 postal courier in a little hand-painted plane: sign a contract at the post
 office, ride the canyon wind between cliff villages, drop parcels on painted
@@ -24,7 +29,7 @@ aligned and fuel burn falls to a third. Circle inside a thermal and rising air
 does the engine's work: the **thermal dividend** slowly refills your tank.
 Boost everywhere, climb on throttle alone, or punch through a storm-front core
 and you pay full price — or worse. Every flight ends with a fuel-saved tally,
-and two of the twelve contracts are won or lost on the fuel gauge alone.
+and several of the eighteen contracts are won or lost on the fuel gauge alone.
 Depots refuel, patch wing/engine/tail damage, and load the next parcel, so
 route choice is always a decision: detour to the depot, or trust the wind?
 

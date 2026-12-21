@@ -1,5 +1,5 @@
 'use strict';
-/* hud.js: 7 instruments — attitude, compass tape, radio alt, fuel, throttle, flap, gear — plus route chart. */
+/* hud.js: 9 instruments — attitude, compass tape, radio alt, fuel, throttle, flap, gear, crosswind, bingo-fuel computer — plus route chart. */
 /* ---------------- HUD: instruments, race bar, objective marker ---------------- */
 function project(p,mvp){const v=[p[0],p[1],p[2],1],o=[0,0,0,0];
  for(let r=0;r<4;r++)o[r]=mvp[r]*v[0]+mvp[4+r]*v[1]+mvp[8+r]*v[2]+mvp[12+r]*v[3];
@@ -37,7 +37,7 @@ function updateHud(view){if(G.mode!=='playing')return;
   el.style.cssText=`position:fixed;left:${s[0]}px;top:${s[1]}px;transform:translate(-50%,-50%);color:${f.col};font-size:19px;font-weight:bold;text-shadow:0 2px 5px #000;pointer-events:none;z-index:6;opacity:${1-f.t/1.7}`;
   document.body.appendChild(el)}}
 
-/* the seven instruments + route chart, redrawn each frame */
+/* the nine instruments + route chart, redrawn each frame */
 function needle(id,frac){const el=$(id);if(el)el.style.transform=
  'translate(-50%,-100%) rotate('+(-120+clamp(frac,0,1)*240)+'deg)'}
 function updateInstruments(){const agl=Math.max(0,G.pos[1]-groundH(G.pos[0],G.pos[2]));
@@ -57,7 +57,7 @@ function updateInstruments(){const agl=Math.max(0,G.pos[1]-groundH(G.pos[0],G.po
   '≋ off the wind road — full burn · saved '+Math.round(G.fuelSaved);
  $('windRoad').style.color=G.windRoad?'#7ee0d2':'#ffb35c';
  const remain=Math.max(0,(W.L.len+G.pos[2])/Math.max(20,G.vel));
- const bingo=Math.round(remain*.30*(.55+G.throttle)*60*.32);
+ const bingo=Math.round(8+remain*.30*(.55+G.throttle)*(G.windRoad?.32:1)); /* fuel to reach the strip at current burn + reserve */
  $('windRoad').textContent+=' · XWIND '+(G.windPush>=0?'→':'←')+Math.abs(Math.round(G.windPush||0))+' · BINGO '+bingo+(G.fuel<bingo?' ⚠ DIVERT':'');
  /* cockpit dials */
  needle('ckSpdN',G.vel/90);needle('ckAltN',agl/220);needle('ckFuelN',fuelFrac);
